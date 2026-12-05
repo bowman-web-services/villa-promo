@@ -1,0 +1,56 @@
+baseURL = "https://villa-promo.netlify.app/"
+languageCode = "en-us"
+title = "Villa del Palmar Promotional Vacations"
+
+[params]
+  description = "Discounted all-inclusive vacation packages at Villa del Palmar resorts across Mexico. Promotional rates through the Tafer Vacation Club program."
+  phone = "386-384-8445"
+  phoneDisplay = "(386) 384-8445"
+  email = "contact@vacationclubpromo.com"
+  brandColor = "#1a3a5c"
+  brandAccent = "#c9963b"
+  comingSoon = true
+
+[params.brevo]
+  listId = 13
+  siteName = "VillaPromo"
+
+[params.contact]
+  phone = "(386) 384-8445"
+  email = "contact@vacationclubpromo.com"
+  bilingual = false
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[menu]
+  [[menu.main]]
+    name = "Resorts"
+    url = "/resorts/"
+    weight = 1
+  [[menu.main]]
+    name = "Blog"
+    url = "/blog/"
+    weight = 2
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
+  [[menu.main]]
+    name = "Terms"
+    url = "/terms/"
+    weight = 4
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 5
+
+[build]
+  [build.buildStats]
+    enable = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]

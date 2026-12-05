@@ -1,0 +1,13 @@
+{{/* Section Nav — in-page jump links */}}
+{{ $links := split (.Get "links") "|" }}
+<nav class="section-nav" aria-label="Page sections">
+  <span class="section-nav-label">Jump to:</span>
+  <div class="section-nav-links">
+    {{ range $links }}
+      {{ $parts := split . ":" }}
+      {{ $anchor := index $parts 0 }}
+      {{ $label := index $parts 1 }}
+      <a href="#{{ $anchor }}">{{ $label }}</a>
+    {{ end }}
+  </div>
+</nav>

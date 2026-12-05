@@ -1,0 +1,32 @@
+{{/* YouTube Background Video Hero
+     Params: .videoId, .title, .tagline, .cta_text, .cta_url, .poster_url, .Site */}}
+
+{{ $videoId := .videoId | default "" }}
+{{ $title := .title | default "Villa del Palmar" }}
+{{ $tagline := .tagline | default "" }}
+{{ $cta_text := .cta_text | default "Learn More" }}
+{{ $cta_url := .cta_url | default "/resorts/" }}
+{{ $poster := .poster_url | default "" }}
+{{ $start := .videoStart | default "3" }}
+
+<section class="hero hero--video" {{ with $poster }}style="background-image: url('{{ . }}'); background-size: cover; background-position: center;"{{ end }}>
+  {{ if $videoId }}
+  <div class="hero__video-wrap">
+    <iframe
+      id="hero-video-{{ $videoId }}"
+      src="https://www.youtube.com/embed/{{ $videoId }}?autoplay=1&mute=1&loop=1&playlist={{ $videoId }}&controls=0&showinfo=0&modestbranding=1&playsinline=1&rel=0&enablejsapi=1&start={{ $start }}"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      allowfullscreen
+      loading="eager"
+      title="{{ $title }}"
+    ></iframe>
+  </div>
+  {{ end }}
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <h1>{{ $title }}</h1>
+    {{ with $tagline }}<p>{{ . }}</p>{{ end }}
+    <a href="{{ $cta_url }}" class="cta">{{ $cta_text }}</a>
+  </div>
+</section>

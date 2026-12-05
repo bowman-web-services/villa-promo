@@ -1,0 +1,41 @@
+{{ define "main" }}
+
+{{/* Hero banner for resort listing */}}
+<section class="hero hero--video" style="background-image: url('/images/resorts/cabo-hero.jpg'); background-size: cover; background-position: center; min-height: 45vh;">
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <h1>{{ .Title }}</h1>
+    <p>Five stunning resorts across Mexico — from the Caribbean to the Pacific, Baja to the Riviera. All-inclusive promotional packages starting at $379.</p>
+  </div>
+</section>
+
+<div class="resorts-showcase">
+  {{ range .Site.Data.resorts }}
+  <div class="resort-showcase-card">
+    <div class="resort-showcase-card__image">
+      <img src="{{ .image }}" alt="{{ .name }}" loading="lazy">
+      <div class="resort-showcase-card__price-badge">From ${{ .price }} <span>/ {{ .nights }} nights</span></div>
+    </div>
+    <div class="resort-showcase-card__body">
+      <h2 class="resort-showcase-card__title">{{ .name }}</h2>
+      <p class="resort-showcase-card__location">{{ .location }}</p>
+      <p class="resort-showcase-card__desc">All-inclusive promotional package includes meals at on-site restaurants, unlimited drinks, pools, beach access, spa access, entertainment, and one-way airport transfer. Attend a single 90-minute Tafer Vacation Club presentation — no purchase obligation.</p>
+      <div class="resort-showcase-card__features">
+        <span>All-Inclusive</span>
+        <span>Beach Access</span>
+        <span>Spa &amp; Pools</span>
+        <span>No Obligation</span>
+      </div>
+      <a href="{{ .url }}" class="resort-showcase-card__cta">View Package Details →</a>
+    </div>
+  </div>
+  {{ end }}
+</div>
+
+<div class="resorts-bottom-cta">
+  <h2>Ready to Experience Villa del Palmar?</h2>
+  <p>All packages include meals, drinks, resort amenities, and airport transfer. No purchase obligation.</p>
+  <a href="/contact/" class="cta">Check Availability</a>
+</div>
+
+{{ end }}

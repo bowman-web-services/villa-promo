@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Villa del Palmar Puerto Vallarta",
+    "location": "Puerto Vallarta, Jalisco",
+    "price": "399",
+    "nights": "4",
+    "url": "/resorts/puerto-vallarta/",
+    "image": "/images/resorts/puerto-vallarta-hero.jpg"
+  },
+  {
+    "name": "Villa del Palmar Cabo San Lucas",
+    "location": "Cabo San Lucas, BCS",
+    "price": "449",
+    "nights": "4",
+    "url": "/resorts/cabo-san-lucas/",
+    "image": "/images/resorts/cabo-hero.jpg"
+  },
+  {
+    "name": "Villa del Palmar Cancún",
+    "location": "Cancún, Quintana Roo",
+    "price": "429",
+    "nights": "4",
+    "url": "/resorts/cancun/",
+    "image": "/images/resorts/cancun-hero.jpg"
+  },
+  {
+    "name": "Villa del Palmar Loreto",
+    "location": "Loreto, BCS",
+    "price": "379",
+    "nights": "4",
+    "url": "/resorts/loreto/",
+    "image": "/images/resorts/loreto-hero.jpg"
+  },
+  {
+    "name": "Villa del Palmar Riviera Nayarit",
+    "location": "Nuevo Vallarta, Nayarit",
+    "price": "419",
+    "nights": "4",
+    "url": "/resorts/riviera-nayarit/",
+    "image": "/images/resorts/riviera-nayarit-hero.jpg"
+  }
+]

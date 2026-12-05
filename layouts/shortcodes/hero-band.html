@@ -1,0 +1,19 @@
+{{ $img := .Get "img" }}
+{{ $alt := .Get "alt" | default "" }}
+{{ $edge := .Get "edge" | default "torn" }}
+{{ $height := .Get "height" | default "380" }}
+<div class="hero-band hero-band--{{ $edge }}" style="--hb-img: url('{{ $img }}'); --hb-h: {{ $height }}px;">
+  <div class="hero-band__overlay"></div>
+  {{ with .Inner }}<div class="hero-band__text">{{ . | markdownify }}</div>{{ end }}
+  <div class="hero-band__edge hero-band__edge--bottom">
+    {{ if eq $edge "torn" }}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,60 L0,28 C40,18 80,38 120,30 C160,22 200,8 240,14 C280,20 320,42 360,38 C400,34 440,12 480,10 C520,8 560,28 600,32 C640,36 680,24 720,18 C760,12 800,16 840,22 C880,28 920,36 960,34 C1000,32 1040,20 1080,16 C1120,12 1160,18 1200,26 C1240,34 1280,44 1320,40 C1360,36 1400,20 1440,24 L1440,60 Z" fill="var(--hb-fill, #ffffff)"/></svg>
+    {{ else if eq $edge "wave" }}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,60 L0,60 Z" fill="var(--hb-fill, #ffffff)"/></svg>
+    {{ else if eq $edge "slash" }}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"><polygon points="0,60 1440,0 1440,60" fill="var(--hb-fill, #ffffff)"/></svg>
+    {{ else if eq $edge "ink" }}
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0,70 L0,40 C60,50 100,20 160,30 C220,40 240,55 300,45 C360,35 380,15 440,20 C500,25 520,50 580,52 C640,54 660,30 720,24 C780,18 800,38 860,44 C920,50 940,36 1000,28 C1060,20 1080,14 1140,18 C1200,22 1220,42 1280,48 C1340,54 1380,36 1440,32 L1440,70 Z" fill="var(--hb-fill, #ffffff)"/></svg>
+    {{ end }}
+  </div>
+</div>

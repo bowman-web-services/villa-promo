@@ -1,0 +1,26 @@
+{
+  "property": "villapromo",
+  "domain": "villa-promo.netlify.app",
+  "netlify_site_id": "2cf9d435-b94d-408e-9fcb-0dd198914ba8",
+  "github_repo": "bowman-web-services/villapromo",
+  "version": "1.1.0",
+  "last_verified": "2026-04-07",
+  "hugo_version": "0.147.0",
+  "fingerprints": {
+    "phone": "3863848445",
+    "brand_color": "#1a3a5c",
+    "theme": "custom",
+    "font_strategy": "system-stack"
+  },
+  "expected_pages_min": 60,
+  "expected_redirects_min": 0,
+  "illegal_paths": [],
+  "required_paths": [
+    "/",
+    "/resorts/",
+    "/blog/",
+    "/about/",
+    "/terms/"
+  ],
+  "notes": "Villa del Palmar promo site. Part of BWS Travel Network. Demo for Greg Huckabone re: minivac director partnership. | v1.1: BWS shortcode library installed (accent-band, stat-bar, pull-quote, dark-section, light-section, cta-band, divider, hero-band/torn-edge). Flamingos page retrofitted as design reference."
+}

@@ -1,0 +1,64 @@
+{{- /*
+  BWS Video Grid Wrapper — `{{< video-grid >}}`
+  ----------------------------------------------
+  Wraps a group of {{< video >}} shortcodes in a responsive grid.
+  Each child video card retains its own popup-modal behavior independently.
+
+  Params:
+    columns (optional)   2 (default) or 3 — max columns on desktop
+    title   (optional)   small heading above the grid
+
+  Usage:
+    {{< video-grid columns="3" title="Related coverage" >}}
+      {{< video id="abc123" title="Episode 1" >}}
+      {{< video id="def456" title="Episode 2" >}}
+      {{< video id="ghi789" title="Episode 3" >}}
+    {{< /video-grid >}}
+*/ -}}
+
+{{- $columns := .Get "columns" | default "2" -}}
+{{- $title := .Get "title" -}}
+{{- $uid := delimit (slice "bwsvg" (string .Ordinal)) "-" -}}
+
+<style>
+  .bwsvg-{{ $uid }} {
+    margin: 2rem 0;
+  }
+  .bwsvg-{{ $uid }}-title {
+    text-align: center;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+    margin-bottom: 1rem;
+  }
+  .bwsvg-{{ $uid }} .bwsvg-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .bwsvg-{{ $uid }} .bwsvg-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  {{ if eq $columns "3" }}
+  @media (min-width: 960px) {
+    .bwsvg-{{ $uid }} .bwsvg-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  {{ end }}
+  /* Inside the grid, each child video card should fill its grid cell */
+  .bwsvg-{{ $uid }} .bwsvg-grid > [class^="bwsv-"] {
+    margin: 0 !important;
+    max-width: none !important;
+  }
+</style>
+
+<section class="bwsvg-{{ $uid }}" aria-label="{{ $title | default "Video grid" }}">
+  {{ with $title }}<div class="bwsvg-{{ $uid }}-title">{{ . }}</div>{{ end }}
+  <div class="bwsvg-grid">
+    {{ .Inner }}
+  </div>
+</section>

@@ -1,0 +1,10 @@
+{{/* Section Image — magazine float layout */}}
+{{ $src := .Get "src" }}
+{{ $alt := .Get "alt" | default "" }}
+{{ $caption := .Get "caption" | default "" }}
+{{ $float := .Get "float" | default "right" }}
+
+<figure class="section-image float-{{ $float }}">
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" />
+  {{ with $caption }}<figcaption class="section-image-title">{{ . }}</figcaption>{{ end }}
+</figure>

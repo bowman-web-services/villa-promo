@@ -1,0 +1,8 @@
+<section class="cta-band">
+  <div class="cta-band__inner">
+    {{ .Inner | markdownify }}
+    {{ with .Get "btn" }}
+    <a href="{{ $.Get "url" | default "#" }}" class="cta-band__btn">{{ . }}</a>
+    {{ end }}
+  </div>
+</section>

@@ -1,0 +1,232 @@
+{{- /*
+  BWS Canonical Video Shortcode — `{{< video >}}`
+  ----------------------------------------------
+  Centered video card on the article page. Click opens a centered modal popup
+  with comfortable margin around the player so the backdrop is clickable for close.
+
+  Params:
+    id      (required)   YouTube video ID
+    title   (optional)   accessible label for the trigger card and modal
+    caption (optional)   small text under the trigger card; supports inline HTML
+
+  Notes:
+    - Self-contained CSS + JS, no theme dependencies
+    - Uses youtube-nocookie domain (no cookies until play)
+    - Supports multiple video shortcodes on one page (uid scoping)
+    - Modal close: click backdrop, click X button, or press Escape
+    - Mobile: trigger card scales to container, modal becomes full viewport-ish
+    - Trigger uses YouTube thumbnail (no iframe loaded until click) — saves bandwidth
+*/ -}}
+
+{{- $id := .Get "id" -}}
+{{- $title := .Get "title" | default "Watch video" -}}
+{{- $caption := .Get "caption" -}}
+{{- $uid := delimit (slice "bwsv" $id (string .Ordinal)) "-" -}}
+{{- $jsuid := replace $uid "-" "" -}}
+
+<style>
+  /* Trigger card — centered block, no float */
+  .bwsv-{{ $uid }} {
+    display: block;
+    margin: 1.75rem auto;
+    max-width: 720px;
+    width: 100%;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .bwsv-{{ $uid }} .bwsv-frame {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .bwsv-{{ $uid }}:hover .bwsv-frame,
+  .bwsv-{{ $uid }}:focus-visible .bwsv-frame {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+  }
+  .bwsv-{{ $uid }}:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+  .bwsv-{{ $uid }} .bwsv-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: 0;
+  }
+  .bwsv-{{ $uid }} .bwsv-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 88px;
+    height: 62px;
+    background: rgba(204, 0, 0, 0.92);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .18s ease, transform .18s ease;
+    pointer-events: none;
+  }
+  .bwsv-{{ $uid }}:hover .bwsv-play,
+  .bwsv-{{ $uid }}:focus-visible .bwsv-play {
+    background: rgba(204, 0, 0, 1);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  .bwsv-{{ $uid }} .bwsv-play::after {
+    content: '';
+    border-left: 22px solid #fff;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    margin-left: 5px;
+  }
+  .bwsv-{{ $uid }} .bwsv-cap {
+    display: block;
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: #555;
+    text-align: center;
+  }
+  .bwsv-{{ $uid }} .bwsv-cap small {
+    display: block;
+    font-size: 0.78rem;
+    opacity: 0.78;
+    margin-top: 2px;
+  }
+
+  /* Modal — centered, with comfortable margin around player */
+  .bwsv-modal-{{ $uid }} {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    z-index: 99999;
+  }
+  .bwsv-modal-{{ $uid }}.bwsv-open {
+    display: block;
+  }
+  .bwsv-modal-{{ $uid }} .bwsv-modal-inner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 86vw;
+    max-width: 1280px;
+    height: 48.375vw;             /* 86 * 9/16 = 48.375 */
+    max-height: 720px;            /* 1280 * 9/16 */
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  }
+  .bwsv-modal-{{ $uid }} .bwsv-modal-inner iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .bwsv-modal-{{ $uid }} .bwsv-slot {
+    width: 100%;
+    height: 100%;
+  }
+  .bwsv-modal-{{ $uid }} .bwsv-close {
+    position: absolute;
+    top: -46px;
+    right: 0;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background .18s ease;
+  }
+  .bwsv-modal-{{ $uid }} .bwsv-close:hover,
+  .bwsv-modal-{{ $uid }} .bwsv-close:focus-visible {
+    background: rgba(255, 255, 255, 0.28);
+    outline: none;
+  }
+
+  /* Mobile: still leave click-off margin */
+  @media (max-width: 640px) {
+    .bwsv-modal-{{ $uid }} .bwsv-modal-inner {
+      width: 94vw;
+      height: 52.875vw;            /* 94 * 9/16 */
+    }
+    .bwsv-modal-{{ $uid }} .bwsv-close {
+      top: -42px;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  /* Portrait orientation — height is the constraint */
+  @media (max-aspect-ratio: 16/9) {
+    .bwsv-modal-{{ $uid }} .bwsv-modal-inner {
+      width: min(86vw, calc((86vh - 64px) * 16 / 9));
+      height: min(48.375vw, calc(86vh - 64px));
+    }
+  }
+</style>
+
+<button type="button" class="bwsv-{{ $uid }}" aria-label="{{ $title }} — opens video in popup" onclick="bwsvOpen{{ $jsuid | safeJS }}()">
+  <div class="bwsv-frame">
+    <img src="https://i.ytimg.com/vi/{{ $id }}/hqdefault.jpg" alt="{{ $title }}" loading="lazy" />
+    <span class="bwsv-play" aria-hidden="true"></span>
+  </div>
+  {{ with $caption }}<span class="bwsv-cap">{{ . | safeHTML }}</span>{{ end }}
+</button>
+
+<div class="bwsv-modal-{{ $uid }}" id="bwsv-modal-{{ $uid }}" role="dialog" aria-modal="true" aria-label="{{ $title }}" onclick="if(event.target===this){bwsvClose{{ $jsuid | safeJS }}();}">
+  <div class="bwsv-modal-inner">
+    <button type="button" class="bwsv-close" aria-label="Close video" onclick="bwsvClose{{ $jsuid | safeJS }}();">&times;</button>
+    <div id="bwsv-slot-{{ $uid }}" class="bwsv-slot"></div>
+  </div>
+</div>
+<script>
+  (function(){
+    var openFn = function(){
+      var modal = document.getElementById('bwsv-modal-{{ $uid }}');
+      var slot = document.getElementById('bwsv-slot-{{ $uid }}');
+      slot.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}?rel=0&autoplay=1&modestbranding=1" title="{{ $title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+      modal.classList.add('bwsv-open');
+      document.body.style.overflow = 'hidden';
+    };
+    var closeFn = function(){
+      var modal = document.getElementById('bwsv-modal-{{ $uid }}');
+      var slot = document.getElementById('bwsv-slot-{{ $uid }}');
+      slot.innerHTML = '';
+      modal.classList.remove('bwsv-open');
+      document.body.style.overflow = '';
+    };
+    window.bwsvOpen{{ $jsuid | safeJS }} = openFn;
+    window.bwsvClose{{ $jsuid | safeJS }} = closeFn;
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        var modal = document.getElementById('bwsv-modal-{{ $uid }}');
+        if(modal && modal.classList.contains('bwsv-open')) closeFn();
+      }
+    });
+  })();
+</script>

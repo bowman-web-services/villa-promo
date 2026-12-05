@@ -1,0 +1,21 @@
+{{ define "main" }}
+
+{{ partial "video-hero-youtube.html" (dict
+  "videoId" (.Params.hero_video_id | default "")
+  "videoStart" (.Params.hero_video_start | default "3")
+  "title" .Title
+  "tagline" (.Params.tagline | default "")
+  "cta_text" "Check Availability"
+  "cta_url" "/contact/"
+  "poster_url" (.Params.hero_image | default "/images/resorts/default-hero.jpg")
+  "Site" .Site
+) }}
+
+<div class="content-wrap">
+  {{ .Content }}
+  <p style="margin-top: 2rem; text-align: center;">
+    <a href="/resorts/" style="color: var(--gold);">← Back to All Resorts</a>
+  </p>
+</div>
+
+{{ end }}

@@ -1,0 +1,57 @@
+{{ define "main" }}
+<div class="content-wrap">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+
+<form name="villapromo-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form" id="contactForm">
+<input type="hidden" name="form-name" value="villapromo-contact">
+<p class="hidden" style="display:none"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+<div class="contact-form__group">
+<label for="cf-name">Name *</label>
+<input type="text" id="cf-name" name="name" required>
+</div>
+
+<div class="contact-form__group">
+<label for="cf-email">Email *</label>
+<input type="email" id="cf-email" name="email" required>
+</div>
+
+<div class="contact-form__group">
+<label for="cf-phone">Phone</label>
+<input type="tel" id="cf-phone" name="phone">
+</div>
+
+<div class="contact-form__group">
+<label for="cf-message">Message *</label>
+<textarea id="cf-message" name="message" rows="5" required></textarea>
+</div>
+
+<div class="contact-form__group">
+<label for="cf-spam">What is 2 + 4? *</label>
+<input type="text" id="cf-spam" name="spam_check" required autocomplete="off">
+</div>
+
+<button type="submit" class="contact-form__btn">Send Message</button>
+</form>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  var answer = document.getElementById('cf-spam').value.trim();
+  if (answer !== '6') {
+    e.preventDefault();
+    alert('Please answer the math question correctly.');
+    return false;
+  }
+  // Send to N8N webhook via sendBeacon
+  var formData = new FormData(this);
+  var data = {};
+  formData.forEach(function(val, key) { data[key] = val; });
+  navigator.sendBeacon(
+    'https://n8n.srv1232181.hstgr.cloud/webhook/villapromo-contact',
+    new Blob([JSON.stringify(data)], { type: 'application/json' })
+  );
+});
+</script>
+{{ end }}

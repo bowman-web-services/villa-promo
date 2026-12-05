@@ -1,0 +1,4 @@
+{{ $style := .Get "style" | default "diamond" }}
+<div class="section-divider divider-{{ $style }}">
+  {{ if eq $style "diamond" }}<span>◆</span>{{ end }}
+</div>

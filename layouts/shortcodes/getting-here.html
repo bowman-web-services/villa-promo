@@ -1,0 +1,36 @@
+{{/* Getting Here — Airport & Transportation */}}
+{{ $airport_name := .Get "airport_name" }}
+{{ $airport_code := .Get "airport_code" }}
+{{ $distance := .Get "distance" }}
+{{ $drive_time := .Get "drive_time" }}
+{{ $transfers_included := .Get "transfers_included" | default "no" }}
+{{ $private_shuttle := .Get "private_shuttle" | default "" }}
+{{ $shared_shuttle := .Get "shared_shuttle" | default "" }}
+{{ $tips := .Get "tips" | default "" }}
+
+<section class="getting-here" id="getting-here">
+  <h2>✈️ Getting Here</h2>
+
+  <div class="getting-here__airport">
+    <p><strong>Airport:</strong> {{ $airport_name }} ({{ $airport_code }}) — {{ $distance }}, approximately {{ $drive_time }} to the resort.</p>
+    {{ if eq $transfers_included "yes" }}
+    <p class="getting-here__included">✅ <strong>Airport transfers are included</strong> in the all-inclusive plan at this property.</p>
+    {{ end }}
+  </div>
+
+  <div class="getting-here__options">
+    <h3>Transfer Options</h3>
+    <ul>
+      {{ with $private_shuttle }}<li><strong>Private Shuttle:</strong> {{ . }}</li>{{ end }}
+      {{ with $shared_shuttle }}<li><strong>Shared Van:</strong> {{ . }}</li>{{ end }}
+      <li><strong>Taxi:</strong> Available at the airport. Negotiate the fare before departing or use a metered taxi.</li>
+      <li><strong>Rental Car:</strong> Major agencies at the airport. Useful if you plan to explore beyond the resort.</li>
+    </ul>
+  </div>
+
+  {{ with $tips }}
+  <div class="getting-here__tips">
+    <p><strong>💡 Tip:</strong> {{ . }}</p>
+  </div>
+  {{ end }}
+</section>

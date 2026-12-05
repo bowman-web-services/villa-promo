@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="content-wrap">
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ range .Pages }}
+<div class="blog-item">
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+<p>{{ .Summary | truncate 160 }}</p>
+</div>
+{{ end }}
+</div>
+{{ end }}

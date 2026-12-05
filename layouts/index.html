@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ partial "video-hero-youtube.html" (dict
+  "videoId" "w3g9pPz8f84"
+  "videoStart" "2"
+  "title" "Villa del Palmar — All-Inclusive Mexico Vacations"
+  "tagline" "Luxury promotional packages at five stunning resorts across Mexico. Save up to 70%."
+  "cta_text" "Explore Resorts"
+  "cta_url" "/resorts/"
+  "poster_url" "/images/resorts/cabo-hero.jpg"
+  "Site" .Site
+) }}
+<h2 style="text-align:center;font-family:var(--font-heading);color:var(--navy);margin:2.5rem 0 1rem;">Our Resorts</h2>
+<div class="resort-grid">
+{{ range .Site.Data.resorts }}
+<div class="resort-card">
+{{ if .image }}<img class="resort-card__img" src="{{ .image }}" alt="{{ .name }}" loading="lazy">{{ else }}<div class="resort-card__img">🏖️</div>{{ end }}
+<div class="resort-card__body">
+<div class="resort-card__title">{{ .name }}</div>
+<div class="resort-card__location">{{ .location }}</div>
+<div class="resort-card__price">From ${{ .price }} / {{ .nights }} nights</div>
+<a href="{{ .url }}" class="resort-card__cta">View Resort →</a>
+</div>
+</div>
+{{ end }}
+</div>
+<div class="content-wrap" style="text-align:center;">
+<h2>From the Blog</h2>
+{{ range first 6 (where .Site.RegularPages "Section" "blog") }}
+<div class="blog-item"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Summary | truncate 120 }}</p></div>
+{{ end }}
+<p><a href="/blog/">View All Posts →</a></p>
+</div>
+{{ end }}

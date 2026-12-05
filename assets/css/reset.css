@@ -1,0 +1,1 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:var(--font-body);color:var(--dark);line-height:1.6;background:var(--white)}img{max-width:100%;height:auto;display:block}a{color:var(--navy);text-decoration:none}a:hover{color:var(--gold)}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="{{ .Lang | default "en" }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} | {{ .Site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/reset.css">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+{{ if .Site.Params.comingSoon }}
+<div class="coming-soon-bar">Pre-Launch — Booking opens soon. No reservations accepted at this time.</div>
+{{ end }}
+{{ partial "header.html" . }}
+{{ block "main" . }}{{ end }}
+
+<!-- Email Signup Section -->
+<section class="signup-section">
+<div class="signup-section__inner">
+<h2>Get Exclusive Villa del Palmar Deals</h2>
+<p>Join our list for promotional rates and last-minute resort packages.</p>
+<form id="vp-brevo-form" method="POST" action="https://f8520108.sibforms.com/serve/MUIFALkKLOrwv_B65zlxEvQG6t2o3eFayhJs5KgNAIVIjYr4jejI4qQDVdkoPukMgwEmk9jJAjsDvzd6CbGkqi5QnDj8R4CEwdnBVXd7CiBQH0yLXCozIqVrBO3nd3nc6HBKARVACMMtYPon1DxZjndytteINS7x6xdgrh4V5ISrvndcpQZJWtbVZ08iDz_ygGv18zTZLdwXawj_rg==" class="signup-form">
+<div class="signup-form__fields">
+<input type="text" name="FIRSTNAME" placeholder="First Name" aria-label="First Name">
+<input type="email" name="EMAIL" placeholder="Email Address" required aria-label="Email Address">
+<button type="submit" class="signup-form__btn">Sign Up</button>
+</div>
+</form>
+<div id="vp-brevo-success" class="signup-form__success" style="display:none;margin-top:1rem;padding:1.25rem;background:rgba(255,255,255,0.12);border-radius:8px;text-align:center;">
+<p style="font-size:1.5rem;margin:0;">✅</p>
+<p style="font-weight:700;margin:0.5rem 0 0;">Almost there!</p>
+<p style="font-size:0.9rem;margin:0.25rem 0 0;opacity:0.85;">Check your inbox to confirm your subscription.</p>
+</div>
+<p class="signup-section__legal">Bowman Web Services LLC · Port Orange, FL 32129<br>We respect your privacy. <a href="/privacy-policy/">Unsubscribe anytime.</a></p>
+<script>
+(function(){var f=document.getElementById("vp-brevo-form");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var b=f.querySelector("button[type=submit]");if(b){b.disabled=true;b.textContent="…";}fetch(f.action,{method:"POST",mode:"no-cors",body:new FormData(f)}).then(d).catch(d);});function d(){f.style.display="none";document.getElementById("vp-brevo-success").style.display="block";}})();
+</script>
+</div>
+</section>
+
+{{ partial "footer.html" . }}
+
+<!-- Compliance Footer -->
+<div class="compliance-bar">
+<div class="compliance-bar__inner">
+<span class="compliance-bar__links">
+<a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="https://n8n.srv1232181.hstgr.cloud/webhook/brevo-signup?action=unsubscribe&source=villapromo">Unsubscribe</a>
+</span>
+<span class="compliance-bar__credit">Website by <a href="https://bowmanwebservices.com">Bowman Web Services</a></span>
+</div>
+</div>
+
+<!-- Cookie Consent Banner -->
+<div id="cookie-consent" class="cookie-banner" style="display:none;">
+<div class="cookie-banner__inner">
+<p>We use cookies to improve your experience. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+<div class="cookie-banner__buttons">
+<button onclick="setCookieConsent('accepted')" class="cookie-btn cookie-btn--accept">Accept</button>
+<button onclick="setCookieConsent('declined')" class="cookie-btn cookie-btn--decline">Decline</button>
+</div>
+</div>
+</div>
+<script>
+(function(){
+  function getCookie(name){var v=document.cookie.match('(^|;)\\s*'+name+'\\s*=\\s*([^;]+)');return v?v.pop():'';}
+  if(!getCookie('cookie_consent')){document.getElementById('cookie-consent').style.display='block';}
+  window.setCookieConsent=function(val){
+    var d=new Date();d.setFullYear(d.getFullYear()+1);
+    document.cookie='cookie_consent='+val+';expires='+d.toUTCString()+';path=/;SameSite=Lax';
+    document.getElementById('cookie-consent').style.display='none';
+  };
+})();
+</script>
+<script async src="//www.instagram.com/embed.js"></script>
+</body>
+</html>

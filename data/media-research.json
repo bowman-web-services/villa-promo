@@ -1,0 +1,365 @@
+{
+  "cabo": {
+    "instagram_account": "@palmarcabo",
+    "instagram_profile": "https://www.instagram.com/palmarcabo/",
+    "instagram_followers": "18K",
+    "instagram_posts": [
+      {
+        "url": "https://www.instagram.com/reel/DWuV2r_gl1k/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWZ9NgyAgU7/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWFc2MpAlur/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/p/DVmPdWMFN5w/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DVPLPGsDJ2q/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/p/DVKKQPIEqfj/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/p/DWj8VlvFPI-/",
+        "category": "wedding"
+      },
+      {
+        "url": "https://www.instagram.com/p/DRVaK0Ljq4L/",
+        "category": "wedding"
+      },
+      {
+        "url": "https://www.instagram.com/p/DOZOToZD9Bi/",
+        "category": "wedding"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DPRcIXdEROE/",
+        "category": "coffee"
+      },
+      {
+        "url": "https://www.instagram.com/p/DO1p5HRD5sc/",
+        "category": "drinks"
+      },
+      {
+        "url": "https://www.instagram.com/p/DOjGBGmkjiH/",
+        "category": "snacks"
+      },
+      {
+        "url": "https://www.instagram.com/p/DNOjSLGPmDx/",
+        "category": "drinks-sushi"
+      },
+      {
+        "url": "https://www.instagram.com/p/DLx9eoaS6IL/",
+        "category": "spa"
+      },
+      {
+        "url": "https://www.instagram.com/p/DKaoMnCpu2U/",
+        "category": "spa"
+      },
+      {
+        "url": "https://www.instagram.com/p/DJpRnRVOVl4/",
+        "category": "dining"
+      }
+    ],
+    "youtube_ids": [
+      "x8fz2AWyAus",
+      "jQK7kKGjqVc",
+      "yV7hXVauLbY",
+      "5mMbEZ5YzZw",
+      "FDt-8tKvr1w",
+      "mw6jSAe6UgQ"
+    ],
+    "youtube_details": [
+      {
+        "id": "x8fz2AWyAus",
+        "type": "hero",
+        "note": "Current hero video"
+      },
+      {
+        "id": "jQK7kKGjqVc",
+        "type": "room-tour",
+        "note": "Junior Suite Walkthrough"
+      },
+      {
+        "id": "yV7hXVauLbY",
+        "type": "room-tour",
+        "note": "One Bedroom Suite Walkthrough"
+      },
+      {
+        "id": "5mMbEZ5YzZw",
+        "type": "tour",
+        "note": "Full Hotel Tour"
+      },
+      {
+        "id": "FDt-8tKvr1w",
+        "type": "short-tour",
+        "note": "Short resort tour"
+      },
+      {
+        "id": "mw6jSAe6UgQ",
+        "type": "experience",
+        "note": "Resort experiences highlight"
+      }
+    ]
+  },
+  "cancun": {
+    "instagram_account": "@villadelpalmarcancun",
+    "instagram_profile": "https://www.instagram.com/villadelpalmarcancun/",
+    "instagram_followers": "26K",
+    "instagram_posts": [
+      {
+        "url": "https://www.instagram.com/villadelpalmarcancun/reel/DWxTZRCipao/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarcancun/reel/DWZGEmCine4/",
+        "category": "dining"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarcancun/reel/DWPCr8kCm35/",
+        "category": "pool-beach"
+      }
+    ],
+    "youtube_ids": [
+      "EBFjXWFjJbM",
+      "94hFQ4UX7is",
+      "eu_Z92aJxQc",
+      "maAyQ0hBJ-Q",
+      "r5KGWzqHIJI",
+      "VeEazrUVwlE"
+    ],
+    "youtube_details": [
+      {
+        "id": "EBFjXWFjJbM",
+        "type": "hero",
+        "note": "Current hero video"
+      },
+      {
+        "id": "94hFQ4UX7is",
+        "type": "tour-review",
+        "note": "Full Walkthrough Lobby to Beach"
+      },
+      {
+        "id": "eu_Z92aJxQc",
+        "type": "review",
+        "note": "Best Family All Inclusive Review"
+      },
+      {
+        "id": "maAyQ0hBJ-Q",
+        "type": "review-tour",
+        "note": "Honest Stay & Full Resort Tour 2026"
+      },
+      {
+        "id": "r5KGWzqHIJI",
+        "type": "short",
+        "note": "Ultimate vacation experience short"
+      },
+      {
+        "id": "VeEazrUVwlE",
+        "type": "short",
+        "note": "Luxury Beach Resort & Spa short"
+      }
+    ]
+  },
+  "puerto-vallarta": {
+    "instagram_account": "@villadelpalmarpuertovallarta",
+    "instagram_profile": "https://www.instagram.com/villadelpalmarpuertovallarta/",
+    "instagram_followers": "11K",
+    "instagram_posts": [
+      {
+        "url": "https://www.instagram.com/villadelpalmarpuertovallarta/p/DWr_b67jfy-/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarpuertovallarta/p/DWU1Gp8khyM/",
+        "category": "dining"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarpuertovallarta/p/DWU0kQ8lJXo/",
+        "category": "pool-beach"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarpuertovallarta/p/DWUzlr4iau6/",
+        "category": "resort"
+      }
+    ],
+    "youtube_ids": [
+      "4vgi-w9QDcU",
+      "mYePNzarZS4",
+      "PEWzm9TIWbQ",
+      "BEcEmZV3Jl4",
+      "yns-nWlpVwk",
+      "CNb9W3I5Ap0"
+    ],
+    "youtube_details": [
+      {
+        "id": "4vgi-w9QDcU",
+        "type": "hero",
+        "note": "Current hero video"
+      },
+      {
+        "id": "mYePNzarZS4",
+        "type": "tour-review",
+        "note": "Full tour, room review, food, spa, pools, beach & tips"
+      },
+      {
+        "id": "PEWzm9TIWbQ",
+        "type": "tour",
+        "note": "Resort Tour Day 2 in PV"
+      },
+      {
+        "id": "BEcEmZV3Jl4",
+        "type": "tour",
+        "note": "Things To Know Before You Stay"
+      },
+      {
+        "id": "yns-nWlpVwk",
+        "type": "short-room",
+        "note": "Room tour short"
+      },
+      {
+        "id": "CNb9W3I5Ap0",
+        "type": "short",
+        "note": "Explore Villa del Palmar PV"
+      }
+    ]
+  },
+  "riviera-nayarit": {
+    "instagram_account": "@villadelpalmarflamingos",
+    "instagram_profile": "https://www.instagram.com/villadelpalmarflamingos/",
+    "instagram_followers": "9.6K",
+    "instagram_posts": [
+      {
+        "url": "https://www.instagram.com/villadelpalmarflamingos/p/DWuZv5Pk4xL/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarflamingos/p/DWU1GnZDsw0/",
+        "category": "dining"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarflamingos/p/DWU0kSwCbkq/",
+        "category": "pool-beach"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarflamingos/p/DWUzlSyk9X9/",
+        "category": "activities"
+      }
+    ],
+    "youtube_ids": [
+      "0yvp39fdnuU",
+      "tT6xiNa48V4",
+      "UatCCKL4hnw",
+      "7fVFZHS1pmw",
+      "p_S2OWEPb_Y",
+      "rmzxG3cLqos"
+    ],
+    "youtube_details": [
+      {
+        "id": "0yvp39fdnuU",
+        "type": "hero",
+        "note": "Current hero video"
+      },
+      {
+        "id": "tT6xiNa48V4",
+        "type": "tour",
+        "note": "Flamingos Beach Resort & Spa overview"
+      },
+      {
+        "id": "UatCCKL4hnw",
+        "type": "tour-review",
+        "note": "Honest Review & Walkthrough Nuevo Vallarta"
+      },
+      {
+        "id": "7fVFZHS1pmw",
+        "type": "tour",
+        "note": "Resort tour Riviera Nayarit"
+      },
+      {
+        "id": "p_S2OWEPb_Y",
+        "type": "short",
+        "note": "Resort short"
+      },
+      {
+        "id": "rmzxG3cLqos",
+        "type": "short",
+        "note": "Pool and beach combo short"
+      }
+    ]
+  },
+  "loreto": {
+    "instagram_account": "@villadelpalmarl",
+    "instagram_profile": "https://www.instagram.com/villadelpalmarl/",
+    "instagram_followers": "51K",
+    "instagram_posts": [
+      {
+        "url": "https://www.instagram.com/villadelpalmarl/p/DVyiElBgDfe/",
+        "category": "resort"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarl/reel/DU1OHyaiCdL/",
+        "category": "dining"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarl/p/DR2gRkQASIp/",
+        "category": "pool"
+      },
+      {
+        "url": "https://www.instagram.com/villadelpalmarl/reel/DWxUX_ojeak/",
+        "category": "activities"
+      }
+    ],
+    "youtube_ids": [
+      "96iYTlFOBhs",
+      "TzF-K7_qOLg",
+      "o9c7lHAB4ww",
+      "pmZqX_dRcb8",
+      "1CEapG0OEgs",
+      "XnsdteunOKg"
+    ],
+    "youtube_details": [
+      {
+        "id": "96iYTlFOBhs",
+        "type": "hero",
+        "note": "Current hero video"
+      },
+      {
+        "id": "TzF-K7_qOLg",
+        "type": "tour",
+        "note": "5 Days All Inclusive overview"
+      },
+      {
+        "id": "o9c7lHAB4ww",
+        "type": "tour-golf",
+        "note": "TPC Danzante Bay Golf and Isla Coronado"
+      },
+      {
+        "id": "pmZqX_dRcb8",
+        "type": "short",
+        "note": "Ocean Views, Dreamy Stays"
+      },
+      {
+        "id": "1CEapG0OEgs",
+        "type": "short",
+        "note": "Masterpiece resort short"
+      },
+      {
+        "id": "XnsdteunOKg",
+        "type": "short",
+        "note": "Family fun & luxury short"
+      }
+    ]
+  },
+  "_meta": {
+    "researched": "2026-04-06",
+    "notes": "Instagram post URLs require manual grab from profiles \u2014 IG blocks automated scraping. YouTube IDs verified via web search. Each resort has 6 YouTube IDs (1 existing hero + 5 new). Instagram profiles verified with follower counts."
+  }
+}

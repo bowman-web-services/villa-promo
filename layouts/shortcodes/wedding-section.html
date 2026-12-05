@@ -1,0 +1,43 @@
+{{/* Wedding & Honeymoon Section */}}
+{{ $resort := .Get "resort" }}
+{{ $location := .Get "location" }}
+{{ $wedding_url := .Get "wedding_url" }}
+{{ $phone := .Get "phone" | default "833-580-0502" }}
+{{ $email := .Get "email" | default "vallartaweddings@villagroup.com" }}
+{{ $packages_from := .Get "packages_from" | default "$997" }}
+{{ $image := .Get "image" | default "" }}
+{{ $float := .Get "float" | default "right" }}
+
+<section class="wedding-section" id="weddings">
+  <h2>💒 Destination Weddings & Honeymoons</h2>
+
+  {{ if $image }}
+  <figure class="section-image float-{{ $float }}">
+    <img src="{{ $image }}" alt="Destination wedding at {{ $resort }}" loading="lazy" />
+    <figcaption class="section-image-title">Destination Wedding at {{ $resort }}</figcaption>
+  </figure>
+  {{ end }}
+
+  <p>{{ $resort }} is one of Mexico's most sought-after destination wedding venues. Beach ceremonies overlooking {{ $location }}, certified wedding coordinators, and all-inclusive packages that handle every detail — from florals and photography to custom menus and live music.</p>
+
+  <div class="wedding-packages">
+    <h3>What's Included</h3>
+    <ul>
+      <li>Dedicated certified wedding planner</li>
+      <li>Beach or garden ceremony venues</li>
+      <li>Professional florist, photographer & videographer</li>
+      <li>Banquet experts and musicians</li>
+      <li>Bridal beauty specialists (hair & makeup)</li>
+      <li>Hors d'oeuvres and open bar (4 hours)</li>
+      <li>Customizable packages for every budget</li>
+    </ul>
+    <p class="wedding-price">Wedding packages from <strong>{{ $packages_from }}</strong></p>
+  </div>
+
+  <div class="wedding-contact">
+    <p><strong>Start planning your {{ $resort }} wedding:</strong></p>
+    <p>📞 <a href="tel:{{ $phone | replaceRE "[^0-9+]" "" }}">{{ $phone }}</a></p>
+    <p>✉️ <a href="mailto:{{ $email }}">{{ $email }}</a></p>
+    {{ with $wedding_url }}<p>🌐 <a href="{{ . }}" target="_blank" rel="noopener">View Wedding Packages →</a></p>{{ end }}
+  </div>
+</section>
